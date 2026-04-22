@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "backend con javascript",
   "license": "MIT",
-  "author": "Leonardo D. Veliz Vivas",
+  "author": "Donovan",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {

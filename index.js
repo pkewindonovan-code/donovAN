@@ -1,68 +1,91 @@
 const express = require('express');
 const cors = require('cors');
-const supabase = require('./conexion');
+const db = require('./conexion');
 
 const app = express();
-const port = process.env.PORT || 3127;
+const PORT = process.env.PORT ?? 3127;
 
 app.use(cors());
 app.use(express.json());
 
-// GET
+// función helper para manejar errores
+const handleError = (res, error) => {
+  console.error(error);
+  return res.status(500).json({ error: error.message || error });
+};
+
+// ==================== GET ====================
 app.get('/categorias', async (req, res) => {
-    const { data, error } = await supabase
-        .from('categoriautos')
-        .select('*');
+  try {
+    const { data, error } = await db
+      .from('categoriautos')
+      .select();
 
-    if (error) return res.status(500).json(error);
+    if (error) return handleError(res, error);
 
     res.json(data);
+  } catch (err) {
+    handleError(res, err);
+  }
 });
 
-// POST
+// ==================== POST ====================
 app.post('/categorias', async (req, res) => {
+  try {
     const { descripcion } = req.body;
 
-    const { data, error } = await supabase
-        .from('categoriautos')
-        .insert([{ descripcion }])
-        .select();
+    const { data, error } = await db
+      .from('categoriautos')
+      .insert({ descripcion })
+      .select();
 
-    if (error) return res.status(500).json(error);
+    if (error) return handleError(res, error);
 
     res.json(data);
+  } catch (err) {
+    handleError(res, err);
+  }
 });
 
-// PUT
+// ==================== PUT ====================
 app.put('/categorias/:id', async (req, res) => {
-    const id = req.params.id;
+  try {
+    const { id } = req.params;
     const { descripcion } = req.body;
 
-    const { data, error } = await supabase
-        .from('categoriautos')
-        .update({ descripcion })
-        .eq('id_categoria', id)
-        .select();
+    const { data, error } = await db
+      .from('categoriautos')
+      .update({ descripcion })
+      .eq('id_categoria', id)
+      .select();
 
-    if (error) return res.status(500).json(error);
+    if (error) return handleError(res, error);
 
     res.json(data);
+  } catch (err) {
+    handleError(res, err);
+  }
 });
 
-// DELETE
+// ==================== DELETE ====================
 app.delete('/categorias/:id', async (req, res) => {
-    const id = req.params.id;
+  try {
+    const { id } = req.params;
 
-    const { error } = await supabase
-        .from('categoriautos')
-        .delete()
-        .eq('id_categoria', id);
+    const { error } = await db
+      .from('categoriautos')
+      .delete()
+      .eq('id_categoria', id);
 
-    if (error) return res.status(500).json(error);
+    if (error) return handleError(res, error);
 
-    res.json({ mensaje: 'Categoría eliminada' });
+    res.json({ mensaje: 'Categoría eliminada correctamente' });
+  } catch (err) {
+    handleError(res, err);
+  }
 });
 
-app.listen(port, () => {
-    console.log('Servidor en http://localhost:' + port);
+// ==================== SERVER ====================
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
