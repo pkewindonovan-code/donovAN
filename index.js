@@ -18,7 +18,7 @@ const handleError = (res, error) => {
 app.get('/categorias', async (req, res) => {
   try {
     const { data, error } = await db
-      .from('categoriautos')
+      .from('categoria')
       .select();
 
     if (error) return handleError(res, error);
@@ -35,7 +35,7 @@ app.post('/categorias', async (req, res) => {
     const { descripcion } = req.body;
 
     const { data, error } = await db
-      .from('categoriautos')
+      .from('categoria')
       .insert({ descripcion })
       .select();
 
@@ -54,7 +54,7 @@ app.put('/categorias/:id', async (req, res) => {
     const { descripcion } = req.body;
 
     const { data, error } = await db
-      .from('categoriautos')
+      .from('categoria')
       .update({ descripcion })
       .eq('id_categoria', id)
       .select();
@@ -73,7 +73,7 @@ app.delete('/categorias/:id', async (req, res) => {
     const { id } = req.params;
 
     const { error } = await db
-      .from('categoriautos')
+      .from('categoria')
       .delete()
       .eq('id_categoria', id);
 
